@@ -99,7 +99,7 @@
     .action-row {
       display: flex;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 24px;
     }
     .sub-btn {
       flex: 1;
@@ -122,23 +122,6 @@
       background-color: #25D366;
       color: #ffffff;
     }
-    .phonepe-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      background-color: #5f259f;
-      color: #ffffff;
-      padding: 13px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 14.5px;
-      font-weight: 600;
-      margin-bottom: 24px;
-      box-shadow: 0 4px 12px rgba(95, 37, 159, 0.22);
-    }
-    .phonepe-btn:hover { background-color: #4d1d82; }
 
     .info-item {
       display: flex;
@@ -183,15 +166,20 @@
     .copy-btn {
       background-color: #f5effb;
       color: #5f259f;
-      border: 1px solid #e2d2f4;
+      border: 1px solid #d8c2f0;
       border-radius: 6px;
-      padding: 6px 12px;
-      font-size: 12.5px;
+      padding: 7px 14px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       align-self: center;
+      flex-shrink: 0;
     }
-    .copy-btn:active { opacity: 0.8; }
+    .copy-btn.copied {
+      background-color: #25D366;
+      color: #ffffff;
+      border-color: #25D366;
+    }
   </style>
 </head>
 <body>
@@ -220,7 +208,7 @@
   <!-- Main Body -->
   <div class="content">
     <!-- Add Contact Button -->
-    <button onclick="downloadVCard()" class="add-contact-btn">
+    <button type="button" onclick="downloadVCard()" class="add-contact-btn">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
       Add Contact
     </button>
@@ -231,22 +219,16 @@
       <a href="https://wa.me/+917846835183" class="sub-btn wa-btn" target="_blank">WhatsApp Chat</a>
     </div>
 
-    <!-- PhonePe / UPI Payment Button -->
-    <a href="upi://pay?pa=pmohanty102@axl&pn=Pankajini%20Mohanty&cu=INR" class="phonepe-btn">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21 18v1c0 1.1-.9 2-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14c1.1 0 2 .9 2 2v1h-9a2 2 0 00-2 2v8a2 2 0 002 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
-      Pay via PhonePe / UPI
-    </a>
-
-    <!-- PhonePe / UPI ID Row with Copy Button -->
+    <!-- PhonePe / UPI ID Row with Working Copy Button -->
     <div class="info-item">
       <div class="info-icon upi-icon">
         <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
       </div>
       <div class="info-body">
         <div class="info-label">PhonePe / UPI ID</div>
-        <div class="info-value" id="upi-text">pmohanty102@axl</div>
+        <div class="info-value">pmohanty102@axl</div>
       </div>
-      <button class="copy-btn" id="copy-upi-btn" onclick="copyUPI()">Copy</button>
+      <button type="button" class="copy-btn" id="copy-upi-btn" onclick="copyUPI()">Copy</button>
     </div>
 
     <!-- Work Phone -->
@@ -291,3 +273,37 @@
         <div class="info-label">Location</div>
         <div class="info-value">Vipul Garden, Ghatikia, Bhubaneswar, OD 751003, India</div>
       </div>
+    </a>
+  </div>
+</div>
+
+<script>
+function showCopiedFeedback() {
+  const btn = document.getElementById("copy-upi-btn");
+  btn.textContent = "Copied!";
+  btn.classList.add("copied");
+  setTimeout(function() {
+    btn.textContent = "Copy";
+    btn.classList.remove("copied");
+  }, 2000);
+}
+
+function fallbackCopyText(text) {
+  const textArea = document.createElement("textarea");
+  textArea.value = text;
+  textArea.style.position = "fixed";
+  textArea.style.top = "-9999px";
+  textArea.style.left = "-9999px";
+  document.body.appendChild(textArea);
+  textArea.focus();
+  textArea.select();
+  try {
+    document.execCommand("copy");
+    showCopiedFeedback();
+  } catch (err) {
+    alert("UPI ID: " + text);
+  }
+  document.body.removeChild(textArea);
+}
+
+function copyUPI() {
