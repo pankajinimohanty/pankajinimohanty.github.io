@@ -94,7 +94,6 @@
       padding: 4px 10px;
       border-radius: 999px;
     }
-
     .quick-actions {
       display: flex;
       justify-content: center;
@@ -116,16 +115,9 @@
       text-decoration: none;
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(74, 25, 54, 0.14);
-      transition: transform 0.15s ease, background-color 0.15s ease;
-    }
-    .circle-btn:hover {
-      transform: translateY(-2px);
-      background-color: #fff8fa;
     }
     .circle-btn svg { width: 20px; height: 20px; fill: currentColor; }
-
     .content { padding: 24px 22px 32px; }
-
     .book-hero-btn {
       display: flex;
       align-items: center;
@@ -137,18 +129,11 @@
       text-decoration: none;
       border-radius: 12px;
       padding: 15px 16px;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
-      letter-spacing: 0.2px;
       box-shadow: 0 8px 20px rgba(125, 46, 86, 0.28);
       margin-bottom: 10px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .book-hero-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(125, 46, 86, 0.34);
-    }
-
     .action-row {
       display: flex;
       gap: 10px;
@@ -178,7 +163,6 @@
       color: #6e234b;
       border: 1px solid #edd0dc;
     }
-
     .section-title {
       font-size: 11.5px;
       font-weight: 700;
@@ -187,7 +171,6 @@
       color: #9b7a8a;
       margin: 0 0 8px 4px;
     }
-
     .info-card {
       background-color: #fffbfc;
       border: 1px solid #f4e6ec;
@@ -264,7 +247,6 @@
 <body>
 
 <div class="phone-container">
-  <!-- Header Section -->
   <div class="header-bg">
     <div class="badge">Urban Company Salon Pro</div>
     <div class="avatar-wrap">
@@ -279,7 +261,6 @@
     </div>
   </div>
 
-  <!-- 4 Floating Circle Quick-Action Buttons -->
   <div class="quick-actions">
     <a href="tel:+917846835183" class="circle-btn" title="Call">
       <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
@@ -287,7 +268,7 @@
     <a href="mailto:pankajinimohanty102@gmail.com" class="circle-btn" title="Email">
       <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
     </a>
-    <a href="https://maps.app.goo.gl/wmFRaBbirWaNsxr48" class="circle-btn" target="_blank" title="Location">
+    <a href="https://goo.gl" class="circle-btn" target="_blank" title="Location">
       <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
     </a>
     <button type="button" onclick="shareCard()" class="circle-btn" title="Share Link">
@@ -295,18 +276,28 @@
     </button>
   </div>
 
-  <!-- Main Body -->
   <div class="content">
-    <!-- Primary Booking CTA -->
-    <a href="https://m.urbancompany.com/ImbW/ge2gmma9" class="book-hero-btn" target="_blank">
+    <a href="https://urbancompany.com" class="book-hero-btn" target="_blank">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
       Book Appointment on Urban Company
     </a>
 
-    <!-- Secondary Action Row: WhatsApp & Save Contact -->
     <div class="action-row">
-      <a href="https://wa.me/+917846835183" class="sub-btn wa-btn" target="_blank">
+      <a href="https://wa.me" class="sub-btn wa-btn" target="_blank">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.82 14.12c-.24.68-1.41 1.3-1.96 1.38-.51.08-1.16.11-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.74-.87.94-1.16.2-.3.39-.25.66-.15.27.1 1.73.82 2.03.96.3.15.49.22.56.35.08.12.08.72-.16 1.4z"/></svg>
         WhatsApp Chat
       </a>
       <button type="button" onclick="downloadVCard()" class="sub-btn save-btn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        Save Contact
+      </button>
+    </div>
+
+    <div class="section-title">Contact &amp; Payment Details</div>
+
+    <div class="info-card">
+      <div class="info-item">
+        <div class="info-icon upi-icon">&#8377;</div>
+        <div class="info-body">
+          <div class="info-label">PhonePe / UPI ID</div>
+          <div class="info-value">pmohanty102@axl</div>
